@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Plus, ArrowRight } from 'lucide-react';
 import { fetchServices } from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -45,7 +45,6 @@ export default function ServicesPage() {
         <div className="py-12 text-sm text-slate-500">Loading services...</div>
       ) : (
         <>
-          {/* Service Cards */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((svc) => (
               <div
@@ -72,8 +71,6 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
-
-          {/* Dependency / Impact Map */}
           <div className="rounded-lg border border-slate-200 bg-white p-5">
             <h2 className="text-sm font-semibold text-slate-900">Service Dependency Map</h2>
             <p className="mt-0.5 text-xs text-slate-500">

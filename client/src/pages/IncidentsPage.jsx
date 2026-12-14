@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Search } from 'lucide-react';
 import { fetchIncidents, fetchServices } from '../services/api.js';
@@ -59,8 +59,6 @@ export default function IncidentsPage() {
           New Incident
         </button>
       </div>
-
-      {/* Filters */}
       <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-3.5">
         <form onSubmit={handleSearchSubmit} className="relative flex-1 min-w-[200px]">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -97,8 +95,6 @@ export default function IncidentsPage() {
           <option value="Low">Low</option>
         </select>
       </div>
-
-      {/* Table */}
       <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         {loading ? (
           <div className="p-8 text-center text-sm text-slate-500">Loading incidents...</div>

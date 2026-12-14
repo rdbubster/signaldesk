@@ -1,4 +1,4 @@
-const ALLOWED_TRANSITIONS = {
+﻿const ALLOWED_TRANSITIONS = {
   Open: ['Acknowledged'],
   Acknowledged: ['Investigating'],
   Investigating: ['Resolved'],
@@ -6,10 +6,14 @@ const ALLOWED_TRANSITIONS = {
 };
 
 export function isValidTransition(currentStatus, nextStatus) {
-  const allowed = ALLOWED_TRANSITIONS[currentStatus] || [];
+  const allowed = Object.hasOwn(ALLOWED_TRANSITIONS, currentStatus)
+    ? ALLOWED_TRANSITIONS[currentStatus]
+    : [];
   return allowed.includes(nextStatus);
 }
 
 export function getNextAllowedStatuses(currentStatus) {
-  return ALLOWED_TRANSITIONS[currentStatus] || [];
+  return Object.hasOwn(ALLOWED_TRANSITIONS, currentStatus)
+    ? ALLOWED_TRANSITIONS[currentStatus]
+    : [];
 }

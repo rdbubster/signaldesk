@@ -1,4 +1,4 @@
-import dotenv from 'dotenv';
+﻿import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import connectDB from '../config/db.js';
 import Service from '../models/Service.js';
@@ -57,8 +57,6 @@ async function seed() {
 
   const now = Date.now();
   const minsAgo = (m) => new Date(now - m * 60 * 1000);
-
-  // 1. Active Critical Incident
   const inc1 = await Incident.create({
     incidentCode: 'INC-1001',
     title: 'Payment API timeout spikes on UPI capture',
@@ -104,8 +102,6 @@ async function seed() {
       createdAt: minsAgo(42),
     },
   ]);
-
-  // 2. Active High Incident
   const inc2 = await Incident.create({
     incidentCode: 'INC-1002',
     title: 'Delayed token refresh responses on Auth Service',
@@ -136,8 +132,6 @@ async function seed() {
       createdAt: minsAgo(48),
     },
   ]);
-
-  // 3. Active Medium Incident
   const inc3 = await Incident.create({
     incidentCode: 'INC-1003',
     title: 'Webhook retry queue lag on Notification Service',
@@ -158,8 +152,6 @@ async function seed() {
     author: 'Karthik',
     createdAt: minsAgo(25),
   });
-
-  // 4. Resolved Incident with Postmortem
   const inc4 = await Incident.create({
     incidentCode: 'INC-1004',
     title: 'Order Service duplicate checkout creation on retry',
@@ -218,8 +210,6 @@ async function seed() {
       createdAt: minsAgo(330),
     },
   ]);
-
-  // 5. Resolved Low Incident
   const inc5 = await Incident.create({
     incidentCode: 'INC-1005',
     title: 'Profile avatar upload returning 413 for valid PNGs',

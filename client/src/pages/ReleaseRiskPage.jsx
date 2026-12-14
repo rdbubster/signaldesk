@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { fetchReleaseRisk } from '../services/api.js';
@@ -51,8 +51,6 @@ export default function ReleaseRiskPage() {
           Recalculate
         </button>
       </div>
-
-      {/* Score Banner */}
       <div className={`rounded-lg border p-6 ${levelTone}`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -60,7 +58,7 @@ export default function ReleaseRiskPage() {
               Release Readiness Verdict
             </div>
             <div className="mt-1 text-3xl font-bold">
-              {report.riskLevel.toUpperCase()} RISK — {report.score} / 100
+              {report.riskLevel.toUpperCase()} RISK - {report.score} / 100
             </div>
             <p className="mt-2 text-sm opacity-90">{report.recommendation}</p>
           </div>
@@ -70,8 +68,6 @@ export default function ReleaseRiskPage() {
           </div>
         </div>
       </div>
-
-      {/* Scoring Breakdown */}
       <div className="rounded-lg border border-slate-200 bg-white p-5">
         <h2 className="text-sm font-semibold text-slate-900">Score Calculation Breakdown</h2>
         <p className="mt-0.5 text-xs text-slate-500">
@@ -103,8 +99,6 @@ export default function ReleaseRiskPage() {
           </tbody>
         </table>
       </div>
-
-      {/* Contributing Incidents */}
       <div className="rounded-lg border border-slate-200 bg-white">
         <div className="border-b border-slate-200 px-5 py-3.5">
           <h2 className="text-sm font-semibold text-slate-900">

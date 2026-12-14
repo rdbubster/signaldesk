@@ -1,16 +1,16 @@
-# SignalDesk Architecture
+﻿# SignalDesk Architecture
 
-## Overview
+## System Overview
 
-SignalDesk uses a three-tier MERN architecture:
+SignalDesk follows a three-tier MERN layout:
 
-- **Client (`client/`)**: React SPA built with Vite. Communicates with the Express REST API via Axios (`src/services/api.js`).
-- **Server (`server/`)**: Express REST API organized into `routes/`, `controllers/`, `services/`, `models/`, and `middleware/`.
-- **Database**: MongoDB with three primary collections (`services`, `incidents`, `incidentevents`).
+- **Client (`client/`)**: Single-page React application built with Vite and Tailwind CSS. All HTTP calls go through `client/src/services/api.js`.
+- **Server (`server/`)**: Express REST API split across `routes/`, `controllers/`, `services/`, `models/`, and `middleware/`.
+- **Database**: MongoDB storing three collections (`services`, `incidents`, and `incidentevents`).
 
-## Key Engineering Decisions
+## Design Decisions & Trade-offs
 
-1. **Append-Only Investigation History**: Updating an incident's status or owner writes a new `IncidentEvent` document instead of mutating a single status string. This preserves auditability.
-2. **Server-Enforced Lifecycle Transitions**: `server/services/incidentLifecycle.js` enforces `Open -> Acknowledged -> Investigating -> Resolved`. Clients cannot skip straight from `Open` to `Resolved`.
-3. **Derived State Consistency**: Service health (`Operational` vs. `Degraded`) and Release Risk scores are recalculated from MongoDB records rather than stored as independent manual fields.
-4. **Explainable Release Risk**: `server/services/releaseRiskService.js` applies transparent weights (`Critical: 40`, `High: 20`, `Medium: 5`, `Low: 0`, capped at `100`) and returns both the breakdown and the exact contributing incidents.
+- **Append-Only Audit Trail (`IncidentEvent`)**: Instead of overwriting status fields in place, every creation, owner update, status transition, and note writes an immutable event document. This requires an extra query on incident detail loads (`IncidentEvent.find({ incident })`), which is indexed on `incident` and keeps investigation history intact.
+- **Server-Side State Machine (`incidentLifecycle.js`)**: Allowed transitions (`Open -> Acknowledged -> Investigating -> Resolved`) are validated in the backend service layer rather than relying solely on disabled UI buttons.
+- **Derived Service & Release State**: Service health (`Operational` vs. `Degraded`) and the release risk score are computed directly from unresolved incidents in MongoDB rather than stored as separate manually edited counters, avoiding drift between views.
+- **Sequential Incident Codes**: `generateIncidentCode()` currently derives `INC-1001+` from `countDocuments()`. This is sufficient for single-instance demo usage where incidents are never hard-deleted, though a multi-instance production deployment would replace it with an atomic counter collection.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Clock, MessageSquarePlus, FileCheck2 } from 'lucide-react';
 import {
@@ -128,8 +128,6 @@ export default function IncidentDetailPage() {
         <ArrowLeft className="h-4 w-4" />
         Back to Incidents
       </Link>
-
-      {/* Header Card */}
       <div className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -149,8 +147,6 @@ export default function IncidentDetailPage() {
             <div className="mt-1">Reported: {formatTimestamp(incident.createdAt)}</div>
           </div>
         </div>
-
-        {/* Owner + Lifecycle Controls */}
         <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 md:grid-cols-2">
           <form onSubmit={handleOwnerUpdate} className="flex items-end gap-2">
             <div className="flex-1">
@@ -209,8 +205,6 @@ export default function IncidentDetailPage() {
           </div>
         )}
       </div>
-
-      {/* Timeline + Add Note */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2">
           <div className="mb-4 flex items-center gap-2">
@@ -275,8 +269,6 @@ export default function IncidentDetailPage() {
           </form>
         </div>
       </div>
-
-      {/* Postmortem Section */}
       <div className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="mb-3 flex items-center gap-2">
           <FileCheck2 className="h-4 w-4 text-slate-500" />

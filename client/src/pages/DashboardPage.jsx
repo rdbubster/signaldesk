@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BarChart,
@@ -75,8 +75,6 @@ export default function DashboardPage() {
           Refresh
         </button>
       </div>
-
-      {/* KPI Row */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <div className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="text-xs font-medium text-slate-500">Active Incidents</div>
@@ -114,8 +112,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-
-      {/* Release Risk Banner + Severity Chart */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className={`flex flex-col justify-between rounded-lg border p-5 ${riskAccent}`}>
           <div>
@@ -160,8 +156,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-
-      {/* Recent Incidents & Service Health */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-lg border border-slate-200 bg-white lg:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
