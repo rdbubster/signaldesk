@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus, ArrowRight } from 'lucide-react';
 import { fetchServices } from '../services/api.js';
 import StatusBadge from '../components/StatusBadge.jsx';
